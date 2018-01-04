@@ -91,7 +91,7 @@ i.n.r.a.RouterSocketAcceptor [reactor-tcp-nio-1] -2050621438 - removing destinat
 
 ## Challenge
 
-Now that you have a service, client, and router successfully running. See if you can implement a ping-pong service whereby the client repeated pings the service, and the service replies with a pong.
+Now that you have a service, client, and router successfully running. See if you can implement a ping-pong service whereby the client repeatedly pings the service, and the service always replies with a pong.
 
 ## Common problems
 
