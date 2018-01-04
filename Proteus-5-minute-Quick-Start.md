@@ -1,10 +1,6 @@
 ## Overview
+Netifi Proteus is a next generation microservices platform that combines the functionality of an API Gateway and a Service Mesh. Unlike legacy API Gateways and Meshes, Proteus is completely async, reactive, and supports streaming. Proteus has two main components – the Proteus client, and the Proteus Router. The Proteus Router routes requests between clients either directly or via other Routers. Routers discover other routers using the SWIM protocol. This allows Routers to scale horizontally to very large clusters. The Proteus Client connects to the Router. Discovery is handled through a seed node, and then information about the different Router nodes are sent to the client. When a client connects to the router it provides a destination and group. The destination is unique to each connection to the router and used to route requests point-to-point. The group is used to route messages to a group of destinations. 
 
-Netifi Proteus is a next generation microservices platform that combines the functionality of API Gateway, and a Service Mesh. Unlike legacy API Gateways, and Meshes, Proteus is built using RSocket. It is completely async, reactive, and supports streaming. Proteus has two main components – the Proteus client, and Proteus Router.
-
-The Proteus Router routes requests between clients either directly or via other Routers.  Routers discover other routers using the SWIM protocol. This always Routers to scale horizontally to very large clusters.
-
-The Proteus Client connects to the Router. Discovery is handled through a seed node, and then information about the different Router nodes are sent to the client. When a client connects to the router it provides a destination and group. The destination is unique to each connection to the router and used to route requests point-to-point. The group is used to route messages to a group of destinations. 
 
 ## Prerequisites
 
