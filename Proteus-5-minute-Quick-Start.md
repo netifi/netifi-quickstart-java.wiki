@@ -38,6 +38,11 @@ Once the project is built you need to start the router. The Proteus Router is pa
 docker run -p 8001:8001 -p 7001:7001 -e ROUTER_SERVER_OPTS='-Dnetifi.authentication.0.accessKey=7685465987873703191 -Dnetifi.authentication.0.accessToken=PYYgV9XHSJ/3KqgK5wYjz+73MeA= -Dnetifi.authentication.0.accountId=100' netifi/proteus
 ```
 
+You can validate that the Proteus Router is running by seeing the following message in the console:
+```
+ 2017-12-03 21:36:04,067 INFO i.n.r.Bootstrap [main] Router started in 2266.12 milliseconds
+```
+
 ### Start the Quick Start Server
 Back in the proteus-quickstart directory start up the service by running the following command:
 
