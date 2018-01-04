@@ -1,6 +1,6 @@
 ## Overview
 
-Netifi Proteus is a next generation microservices platform that combines the functionality of API Gateway, and a Service Mesh. Unlike legacy API Gateways, and Meshes, Proteus is built using RSocket. It is completely async, reactive, and supports streaming. Proteus has two main components – the 	Proteus client, and Proteus Router.
+Netifi Proteus is a next generation microservices platform that combines the functionality of API Gateway, and a Service Mesh. Unlike legacy API Gateways, and Meshes, Proteus is built using RSocket. It is completely async, reactive, and supports streaming. Proteus has two main components – the Proteus client, and Proteus Router.
 
 The Proteus Router routes requests between clients either directly or via other Routers.  Routers discover other routers using the SWIM protocol. This always Routers to scale horizontally to very large clusters.
 
@@ -10,9 +10,10 @@ The Proteus Client connects to the Router. Discovery is handled through a seed n
 
 You need the following items installed on your machine to run the quick-start:
 
-- GIT
-- Docker
-- Java 1.8+
+- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+- [Docker](https://docs.docker.com/engine/installation/)
+- [Java 1.8+](https://www.java.com/en/download/help/download_options.xml)
+- [protoc](https://github.com/google/protobuf#protocol-compiler-installation)
 
 ## Running the Quick-Start
 
@@ -59,3 +60,19 @@ Open another terminal window and go the proteus-client directory. In the directo
 ```
 
 The client will startup, connect to the router, and send a message to the service.
+
+## Common problems
+
+### Missing protoc
+
+If you get an error like this:
+
+```
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':service-idl:generateProto'.
+> java.io.IOException: Cannot run program "protoc": error=2, No such file or directory
+```
+
+You simply need to ensure that [protoc](https://github.com/google/protobuf#protocol-compiler-installation) is installed an accessible on your PATH.
