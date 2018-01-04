@@ -36,14 +36,14 @@ cd proteus-quickstart
 
 ### Start the Router
 
-Once the project is built you need to start the router. Proteus Router is packaged as Docker container. To start the router run the following command in another terminal window:
+Once the project is built you need to start the router. The Proteus Router is packaged and distributed as a Docker container. To start the router run the following command in another terminal window:
 
 ```
 docker run -p 8001:8001 -p 7001:7001 -e ROUTER_SERVER_OPTS='-Dnetifi.authentication.0.accessKey=7685465987873703191 -Dnetifi.authentication.0.accessToken=PYYgV9XHSJ/3KqgK5wYjz+73MeA= -Dnetifi.authentication.0.accountId=100' netifi/proteus
 ```
 
 ### Start the Quick Start Server
-Back in the proteus-quickstart directory start up the service:
+Back in the proteus-quickstart directory start up the service by running the following command:
 
 ```
 ./gradlew :service:run
@@ -53,13 +53,45 @@ This will startup a simple service that that connections to the router.
 
 ### Run the Client
 
-Open another terminal window and go the proteus-client directory. In the directory run the following command:
+Open another terminal window and go the proteus-quickstart directory. This time instead of starting the service, use a client to send a message. This can be done by running the following command:
 
 ```
 ./gradlew :client:run
 ```
 
 The client will startup, connect to the router, and send a message to the service.
+
+The following is approximately the expected output from the client:
+
+```
+$ ./gradlew :client:run
+...
+i.n.s.Netifi [main] registering with netifi with account id 100, group quickstart.clients, and destination client1
+i.n.p.q.c.Main [main] Sending 'World' to HelloService...
+i.n.p.q.c.Main [main] message: "Hello, World! from helloservice-2782cbee-1bcd-49c9-991c-fbb88c8e26d7"
+...
+```
+
+The service logs should show that it has received the message:
+
+```
+i.n.p.q.s.DefaultHelloService [reactor-tcp-nio-4] received a message -> World
+```
+
+And the router should show something akin to this:
+
+```
+i.n.r.a.RouterSocketAcceptor [reactor-tcp-nio-4] -4687034539111874558 - adding destination helloservice-2782cbee-1bcd-49c9-991c-fbb88c8e26d7 to group 100:quickstart.services.helloservices
+i.n.r.a.RouterSocketAcceptor [reactor-tcp-nio-1] -2050621438 - adding destination client1 to group 100:quickstart.clients
+i.n.r.b.RemoteLoadBalancedRSocket [reactor-tcp-nio-1] -2050621436 - creating load balancer for group quickstart.services.helloservices
+i.n.r.a.RouterSocketAcceptor [reactor-tcp-nio-1] -2050621438 - removing destination client1 from destination map
+i.n.r.a.RouterSocketAcceptor [reactor-tcp-nio-1] -2050621438 - removing destination client1 from group 100:quickstart.clients
+i.n.r.a.RouterSocketAcceptor [reactor-tcp-nio-1] -2050621438 - removing destination client1 from group quickstart.clients load balancer
+```
+
+## Challenge
+
+Now that you have a service, client, and router successfully running. See if you can implement a ping-pong service whereby the client repeated pings the service, and the service replies with a pong.
 
 ## Common problems
 
