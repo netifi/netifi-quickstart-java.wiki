@@ -50,7 +50,7 @@ Back in the proteus-quickstart directory start up the service by running the fol
 ./gradlew :service:run
 ```
 
-This will startup a simple service that that connections to the router. 
+This will startup a simple service that connects to the router. 
 
 ### Run the Client
 
