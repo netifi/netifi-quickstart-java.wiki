@@ -9,7 +9,7 @@ You need the following items installed on your machine to run the quick-start:
 - [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 - [Docker](https://docs.docker.com/engine/installation/)
 - [Java 1.8+](https://www.java.com/en/download/help/download_options.xml)
-- [protoc 3+](https://github.com/google/protobuf#protocol-compiler-installation)
+- [protoc 3.5+](https://github.com/google/protobuf#protocol-compiler-installation)
 
 ## Running the Quick-Start
 
