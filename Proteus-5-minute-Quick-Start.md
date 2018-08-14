@@ -48,7 +48,7 @@ netifi/proteus
 
 You can validate that the Proteus Broker is running by seeing the following message in the console:
 ```
- 2017-12-03 21:36:04,067 INFO i.n.r.Bootstrap [main] Router started in 2266.12 milliseconds
+2018-08-14 01:53:18,172 INFO i.n.p.b.Broker [main] Broker started in 1080.12 milliseconds
 ```
 
 ### Start the Quick Start Server
