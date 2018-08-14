@@ -104,19 +104,3 @@ And the Broker should show something akin to this:
 ## Challenge
 
 Now that you have a service, client, and router successfully running. See if you can implement a ping-pong service whereby the client repeatedly pings the service, and the service always replies with a pong. An example implementation is in the [ping-pong-solution](https://github.com/netifi/proteus-quickstart/tree/ping-pong-solution) branch.
-
-## Common problems
-
-### Missing protoc
-
-If you get an error like this:
-
-```
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':service-idl:generateProto'.
-> java.io.IOException: Cannot run program "protoc": error=2, No such file or directory
-```
-
-You simply need to ensure that [protoc](https://github.com/google/protobuf#protocol-compiler-installation) is installed an accessible on your PATH.
