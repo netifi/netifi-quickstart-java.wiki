@@ -38,10 +38,11 @@ Once the project is built you need to start the broker. The Proteus Broker is pa
 docker run \
 -p 8001:8001 \
 -p 7001:7001 \
--e BROKER_SERVER_OPTS=“‘-Dnetifi.authentication.0.accessKey=9007199254740991’  \
-‘-Dnetifi.authentication.0.accessToken=kTBDVtfRBO4tHOnZzSyY5ym2kfY=‘ \
- ‘-Dnetifi.broker.admin.accessKey=9007199254740991’ \
-‘-Dnetifi.broker.admin.accessToken=kTBDVtfRBO4tHOnZzSyY5ym2kfY=‘“ \
+-e BROKER_SERVER_OPTS="'-Dnetifi.authentication.0.accessKey=9007199254740991'  \
+'-Dnetifi.authentication.0.accessToken=kTBDVtfRBO4tHOnZzSyY5ym2kfY=' \
+'-Dnetifi.broker.admin.accessKey=9007199254740991' \
+'-Dnetifi.broker.admin.accessToken=kTBDVtfRBO4tHOnZzSyY5ym2kfY=' \
+'-Dnetifi.broker.ssl.disabled=true'" \
 netifi/proteus
 ```
 
